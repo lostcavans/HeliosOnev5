@@ -1,0 +1,6 @@
+{
+  "require": {
+    "barryvdh/laravel-dompdf": "^3.0",
+    "maatwebsite/excel": "^3.1"
+  }
+}

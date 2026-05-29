@@ -1,0 +1,208 @@
+/*
+|--------------------------------------------------------------------------
+| Helios One v5 — Sidebar scrollbar + Loading screen
+|--------------------------------------------------------------------------
+*/
+
+.helios-sidebar {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(216, 164, 71, .52) rgba(255, 255, 255, .055);
+}
+
+.helios-sidebar::-webkit-scrollbar {
+    width: 9px;
+}
+
+.helios-sidebar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, .045);
+    border-radius: 999px;
+}
+
+.helios-sidebar::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(216, 164, 71, .85), rgba(184, 58, 58, .62));
+    border-radius: 999px;
+    border: 2px solid rgba(7, 17, 30, .95);
+}
+
+.helios-sidebar::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(240, 193, 109, .95), rgba(199, 67, 67, .78));
+}
+
+.sidebar-nav {
+    min-height: 0;
+    padding-bottom: 18px;
+}
+
+.sidebar-footer {
+    flex-shrink: 0;
+}
+
+/* Loading overlay */
+.helios-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at 50% 48%, rgba(184, 58, 58, .16), transparent 28%),
+        radial-gradient(circle at 50% 54%, rgba(216, 164, 71, .13), transparent 34%),
+        linear-gradient(135deg, #07101c 0%, #0b1726 52%, #08111f 100%);
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .28s ease, visibility .28s ease;
+}
+
+.helios-loader.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.helios-loader-card {
+    width: min(360px, calc(100vw - 48px));
+    padding: 30px 26px 26px;
+    border-radius: 28px;
+    text-align: center;
+    background:
+        linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.035)),
+        rgba(17, 31, 50, .92);
+    border: 1px solid rgba(255,255,255,.12);
+    box-shadow: 0 28px 90px rgba(0,0,0,.48);
+    position: relative;
+    overflow: hidden;
+}
+
+.helios-loader-card::before {
+    content: "";
+    position: absolute;
+    inset: -80px;
+    background:
+        radial-gradient(circle, rgba(216, 164, 71, .22) 0 1px, transparent 2px),
+        radial-gradient(circle, rgba(184, 58, 58, .18) 0 1px, transparent 2px);
+    background-size: 74px 94px, 110px 130px;
+    animation: heliosLoaderSparks 8s linear infinite;
+    opacity: .55;
+    pointer-events: none;
+}
+
+.helios-loader-logo-wrap {
+    position: relative;
+    width: 142px;
+    height: 142px;
+    margin: 0 auto 18px;
+}
+
+.helios-loader-logo-glow {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(216, 164, 71, .38), rgba(184, 58, 58, .12), transparent 68%);
+    filter: blur(8px);
+    animation: heliosPulse 1.7s ease-in-out infinite;
+}
+
+.helios-loader-logo {
+    position: relative;
+    width: 132px;
+    height: 132px;
+    object-fit: contain;
+    display: block;
+    margin: 5px auto 0;
+    filter: drop-shadow(0 16px 22px rgba(0,0,0,.38));
+    animation: heliosLogoFloat 2.6s ease-in-out infinite;
+}
+
+.helios-loader-title {
+    position: relative;
+    margin: 0;
+    color: #f5f7fb;
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: -.035em;
+}
+
+.helios-loader-title span {
+    color: #d8a447;
+}
+
+.helios-loader-text {
+    position: relative;
+    margin: 8px 0 22px;
+    color: #a9b7c9;
+    font-size: 13px;
+}
+
+.helios-loader-bar {
+    position: relative;
+    height: 6px;
+    width: 100%;
+    border-radius: 999px;
+    background: rgba(255,255,255,.08);
+    overflow: hidden;
+}
+
+.helios-loader-bar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 42%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #b83a3a, #d9772b, #d8a447);
+    animation: heliosLoadingBar 1.15s ease-in-out infinite;
+}
+
+@keyframes heliosPulse {
+    0%, 100% {
+        opacity: .62;
+        transform: scale(.96);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+
+@keyframes heliosLogoFloat {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-5px) scale(1.015);
+    }
+}
+
+@keyframes heliosLoadingBar {
+    0% {
+        transform: translateX(-105%);
+    }
+    55% {
+        transform: translateX(105%);
+    }
+    100% {
+        transform: translateX(250%);
+    }
+}
+
+@keyframes heliosLoaderSparks {
+    0% {
+        background-position: 0 120%, 40px 100%;
+    }
+    100% {
+        background-position: 40px -180%, -20px -150%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .helios-loader,
+    .helios-loader-card::before,
+    .helios-loader-logo-glow,
+    .helios-loader-logo,
+    .helios-loader-bar::before {
+        animation: none !important;
+        transition: none !important;
+    }
+}

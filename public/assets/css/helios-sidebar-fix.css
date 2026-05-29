@@ -1,0 +1,100 @@
+/*
+|--------------------------------------------------------------------------
+| Helios One v5 — Fix visual del sidebar
+|--------------------------------------------------------------------------
+| Problema corregido:
+| - El footer del sidebar se montaba sobre los últimos ítems del menú.
+|
+| Solución:
+| - El sidebar ya no hace scroll completo.
+| - El scroll queda solo en .sidebar-nav.
+| - El footer queda fijo al final, separado y sin tapar opciones.
+|--------------------------------------------------------------------------
+*/
+
+.helios-sidebar {
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100vh !important;
+}
+
+.sidebar-brand {
+    flex-shrink: 0;
+}
+
+.sidebar-nav {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding-right: 6px !important;
+    padding-bottom: 16px !important;
+    margin-right: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(216, 164, 71, .52) rgba(255, 255, 255, .055);
+}
+
+.sidebar-nav::-webkit-scrollbar {
+    width: 9px;
+}
+
+.sidebar-nav::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, .045);
+    border-radius: 999px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(216, 164, 71, .85), rgba(184, 58, 58, .62));
+    border-radius: 999px;
+    border: 2px solid rgba(7, 17, 30, .95);
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(240, 193, 109, .95), rgba(199, 67, 67, .78));
+}
+
+.sidebar-footer {
+    margin-top: auto !important;
+    flex-shrink: 0 !important;
+    position: relative !important;
+    z-index: 3 !important;
+    background:
+        linear-gradient(180deg, rgba(7,17,30,.94), rgba(7,17,30,.985)),
+        #07111e !important;
+    border-top: 1px solid rgba(255, 255, 255, .08) !important;
+    box-shadow: 0 -10px 24px rgba(0, 0, 0, .20);
+}
+
+.sidebar-footer-logo {
+    max-width: 145px !important;
+    margin-bottom: 8px !important;
+}
+
+.sidebar-footer-text {
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+}
+
+@media (max-width: 1180px) {
+    .sidebar-nav {
+        padding-right: 2px !important;
+        margin-right: 0 !important;
+    }
+}
+
+@media (max-width: 760px) {
+    .helios-sidebar {
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    .sidebar-nav {
+        overflow: visible !important;
+        max-height: none !important;
+    }
+
+    .sidebar-footer {
+        margin-top: 0 !important;
+    }
+}

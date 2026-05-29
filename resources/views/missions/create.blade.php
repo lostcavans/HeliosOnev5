@@ -1,0 +1,1 @@
+@extends('missions.index')
